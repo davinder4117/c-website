@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>C Programming Questions - Turbo C</title>
+    <script>
+        function showTopic(topicId) {
+            var topics = document.getElementsByClassName('topic');
+            for(var i=0;i<topics.length;i++){
+                topics[i].style.display='none';
+            }
+            document.getElementById(topicId).style.display='block';
+        }
+    </script>
+</head>
+<body>
+    <h1>C Programming Questions - Turbo C</h1>
+
+    <!-- Topic Buttons -->
+    <button onclick="showTopic('basicIO')">Basic Input/Output</button>
+    <button onclick="showTopic('decision')">Decision Control Structure</button>
+    <button onclick="showTopic('functions')">Functions</button>
+    <button onclick="showTopic('loops')">Loops</button>
+    <button onclick="showTopic('nestedLoops')">Nested Loops</button>
+    <button onclick="showTopic('operators')">Operators</button>
+    <button onclick="showTopic('singleArray')">Single Dimensional Array</button>
+    <button onclick="showTopic('strings')">Strings</button>
+    <button onclick="showTopic('structure')">Structure</button>
+
+    <hr>
+
+    <!-- ===================== Basic Input/Output ===================== -->
+    <div id="basicIO" class="topic" style="display:none;">
+        <h2>Basic Input/Output</h2>
+        <ol>
+            <li>
+                <strong>Print message: Today I made my first C Program</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    clrscr();
+    printf("Today I made my first C Program\n");
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Read a character and display</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char ch;
+    clrscr();
+    printf("Enter a character: ");
+    ch = getche();
+    printf("\nYou entered: %c", ch);
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Read 4 characters and display separately</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char ch1, ch2, ch3, ch4;
+    clrscr();
+    printf("Enter 4 characters: ");
+    ch1 = getche();
+    ch2 = getche();
+    ch3 = getche();
+    ch4 = getche();
+    printf("\nCharacters:\n%c\n%c\n%c\n%c", ch1,ch2,ch3,ch4);
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Print name centered</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    clrscr();
+    printf("          Your Name");
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Store single quote and print</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char ch = '\'';
+    clrscr();
+    printf("Single quote: %c", ch);
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Enter password displayed as ******</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char pass[20], ch;
+    int i=0;
+    clrscr();
+    printf("Enter password: ");
+    while(1) {
+        ch = getch();
+        if(ch == 13) break;  // Enter key
+        pass[i++] = ch;
+        printf("*");
+    }
+    pass[i] = '\0';
+    printf("\nPassword entered: %s", pass);
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Print ASCII characters 0 to 127</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    clrscr();
+    int i;
+    for(i=0; i&lt;128; i++)
+        printf("%d: %c\n", i, i);
+    getch();
+}
+</pre>
+<strong>Write a program for printing your name on output screen but your name should blink 5 time ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;dos.h&gt;
+
+void main() {
+    int i;
+    clrscr();
+
+    for(i = 0; i &lt; 5; i++) {
+        printf("Your Name\n");
+        delay(500);
+        clrscr();
+        delay(500);
+    }
+
+    getch();
+    
+}
+</pre>
+<strong>Write a program to store single quote and print that variable to show single quote on output screen ?</strong>
+<pre>#include &lt;stdio.h&gt;
+
+void main() {
+    char ch = '\'';  
+    printf("The character is: %c\n", ch);
+    getch();
+}
+</pre>
+<strong>Write a program to store single quote and print that variable to show single quote on output screen.</strong>
+<pre>#include <stdio.h>
+
+void main() {
+    char singleQuote = '\'';  
+    printf("%c\n", singleQuote);   
+    getch();
+}
+</pre>
+            </li>
+        </ol>
+    </div>
+
+    <!-- ===================== Decision Control Structure ===================== -->
+    <div id="decision" class="topic" style="display:none;">
+        <h2>Decision Control Structure</h2>
+        <ol>
+            <li>
+                <strong>Check number positive, negative, or zero</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n;
+    clrscr();
+    printf("Enter a number: ");
+    scanf("%d",&n);
+    if(n &gt; 0)
+        printf("Positive");
+    else if(n &lt; 0)
+        printf("Negative");
+    else
+        printf("Zero");
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Check odd or even</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n;
+    clrscr();
+    printf("Enter a number: ");
+    scanf("%d",&n);
+    if(n%2==0)
+        printf("Even");
+    else
+        printf("Odd");
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Check number of digits</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, count=0;
+    clrscr();
+    printf("Enter a number: ");
+    scanf("%d",&n);
+    if(n==0) count=1;
+    while(n!=0) {
+        n/=10;
+        count++;
+    }
+    printf("Digits: %d", count);
+    getch();
+}
+</pre>
+            </li>
+            <li>
+                <strong>Check grade from marks</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int marks;
+    clrscr();
+    printf("Enter marks: ");
+    scanf("%d",&marks);
+    if(marks &gt;=0 &amp;&amp; marks &lt;40)
+        printf("Fail");
+    else if(marks &gt;=40 &amp;&amp; marks &lt;60)
+        printf("C grade");
+    else if(marks &gt;=60 &amp;&amp; marks &lt;80)
+        printf("B grade");
+    else if(marks &gt;=80 &amp;&amp; marks &lt;=100)
+        printf("A grade");
+    else
+        printf("Invalid marks");
+    getch();
+}
+</pre>
+<strong>Enter a number from the user and check it is a decimal number or not ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    float num;
+    clrscr();  
+
+    printf("Enter a number: ");
+    scanf("%f", &num);
+
+    if (num != (int)num) {
+        printf("The number is a decimal number.\n");
+    } else {
+        printf("The number is not a decimal number.\n");
+    }
+
+    getch();  
+}
+</pre>
+<strong>Enter a number from the user if it is a negative then convert into positive and if it is positive then convert into negative often that print the number ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    float num;
+    clrscr();
+    printf("Enter a number: ");
+    scanf("%f", &num);
+
+    num = -num;
+
+    printf("The converted number is: %f\n", num);
+    getch();
+}
+</pre>
+<strong>Enter a character from the user and check that it is an alphabet ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char ch;
+    clrscr();
+    printf("Enter a character: ");
+    scanf("%c", &ch);
+
+    if ((ch >= 'A' && ch &lt;= 'Z') || (ch >= 'a' && ch &lt;= 'z')) {
+        printf("The character is an alphabet.\n");
+    } else {
+        printf("The character is not an alphabet.\n");
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter a number from the user if the number is negative then square the number and if it is positive then increment the number 20 times ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;;conio.h&gt;
+
+void main() {
+    int num, i;
+    clrscr();
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num &lt; 0) {
+        num = num * num;
+        printf("Square of the negative number is: %d\n", num);
+    } else {
+        for(i = 0; i &lt; 20; i++) {
+            num++;
+        }
+        printf("Number after incrementing 20 times: %d\n", num);
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter the number from the user it the number is negative or positive and find out of that number ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int num;
+    clrscr();
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num >= 0) {
+        printf("The number is positive.\n");
+    } else {
+        printf("The number is negative.\n");
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter two number from user and check which is the greater number and print the greater number ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int num1, num2;
+    clrscr();
+    printf("Enter first number: ");
+    scanf("%d", &num1);
+    printf("Enter second number: ");
+    scanf("%d", &num2);
+
+    if (num1 > num2) {
+        printf("The greater number is: %d\n", num1);
+    } else if (num2 > num1) {
+        printf("The greater number is: %d\n", num2);
+    } else {
+        printf("Both numbers are equal.\n");
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter a number from user and check it is divisible by 4 or not ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int num;
+    clrscr();
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num % 4 == 0) {
+        printf("The number is divisible by 4.\n");
+    } else {
+        printf("The number is not divisible by 4.\n");
+    }
+
+    getch();
+}
+</pre>
+<strong> Enter a four characters from users and check they are equal or not ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char a, b, c, d;
+    clrscr();
+    
+    printf("Enter first character: ");
+    scanf(" %c", &a);
+    printf("Enter second character: ");
+    scanf(" %c", &b);
+    printf("Enter third character: ");
+    scanf(" %c", &c);
+    printf("Enter fourth character: ");
+    scanf(" %c", &d);
+
+    if (a == b && b == c && c == d) {
+        printf("All characters are equal.\n");
+    } else {
+        printf("Characters are not equal.\n");
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter three numbers from users and tell which is greater ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int num1, num2, num3;
+    clrscr();
+
+    printf("Enter first number: ");
+    scanf("%d", &num1);
+    printf("Enter second number: ");
+    scanf("%d", &num2);
+    printf("Enter third number: ");
+    scanf("%d", &num3);
+
+    if (num1 >= num2 && num1 >= num3) {
+        printf("The greatest number is: %d\n", num1);
+    } else if (num2 >= num1 && num2 >= num3) {
+        printf("The greatest number is: %d\n", num2);
+    } else {
+        printf("The greatest number is: %d\n", num3);
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter a number from the user if the user enters 30 then print the month in which we have 30 days. If the enter 31 then print the month 31 days for 28, 29 print the month else everything is invalid ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int days;
+    clrscr();
+
+    printf("Enter number of days: ");
+    scanf("%d", &days);
+
+    if (days == 30) {
+        printf("Months with 30 days: April, June, September, November\n");
+    } else if (days == 31) {
+        printf("Months with 31 days: January, March, May, July, August, October, December\n");
+    } else if (days == 28) {
+        printf("Month with 28 days: February\n");
+    } else if (days == 29) {
+        printf("Month with 29 days: February (Leap Year)\n");
+    } else {
+        printf("Invalid number of days\n");
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter one digit number from user and print in words ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int num;
+    clrscr();
+
+    printf("Enter a single digit number: ");
+    scanf("%d", &num);
+
+    switch(num) {
+        case 0: printf("Zero\n"); break;
+        case 1: printf("One\n"); break;
+        case 2: printf("Two\n"); break;
+        case 3: printf("Three\n"); break;
+        case 4: printf("Four\n"); break;
+        case 5: printf("Five\n"); break;
+        case 6: printf("Six\n"); break;
+        case 7: printf("Seven\n"); break;
+        case 8: printf("Eight\n"); break;
+        case 9: printf("Nine\n"); break;
+        default: printf("Invalid input\n"); break;
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter two characters from user and check both are same or not, if not same then find out difference between them ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char ch1, ch2;
+    clrscr();
+
+    printf("Enter first character: ");
+    scanf(" %c", &ch1);
+    printf("Enter second character: ");
+    scanf(" %c", &ch2);
+
+    if (ch1 == ch2) {
+        printf("Both characters are the same.\n");
+    } else {
+        printf("Characters are not the same.\n");
+        printf("Difference between them: %d\n", ch1 - ch2);
+    }
+
+    getch();
+}
+</pre>
+<strong>Enter three numbers from user and which is greater ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int num1, num2, num3;
+    clrscr();
+
+    printf("Enter first number: ");
+    scanf("%d", &num1);
+    printf("Enter second number: ");
+    scanf("%d", &num2);
+    printf("Enter third number: ");
+    scanf("%d", &num3);
+
+    if (num1 >= num2 && num1 >= num3) {
+        printf("The greatest number is: %d\n", num1);
+    } else if (num2 >= num1 && num2 >= num3) {
+        printf("The greatest number is: %d\n", num2);
+    } else {
+        printf("The greatest number is: %d\n", num3);
+    }
+
+    getch();
+}
+</pre>
+            </li>
+        </ol>
+    </div>
+
+    <!-- ===================== Functions ===================== -->
+    <div id="functions" class="topic" style="display:none;">
+        <h2>Functions</h2>
+        <ol>
+            <li>
+                <strong>Basic add, subtract, multiply, divide using functions</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+int add(int a,int b){ return a+b; }
+int sub(int a,int b){ return a-b; }
+int mul(int a,int b){ return a*b; }
+float divi(int a,int b){ return (float)a/b; }
+
+void main() {
+    int x,y;
+    clrscr();
+    printf("Enter two numbers: ");
+    scanf("%d %d",&x,&y);
+    printf("Addition=%d\n",add(x,y));
+    printf("Subtraction=%d\n",sub(x,y));
+    printf("Multiplication=%d\n",mul(x,y));
+    printf("Division=%.2f\n",divi(x,y));
+    getch();
+}
+</pre>
+<strong>Write a program to enter 10 number from the user add the number and display the answer ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int i, num, sum = 0;
+    clrscr();
+
+    for(i = 1; i &lt;= 10; i++) {
+        printf("Enter number %d: ", i);
+        scanf("%d", &num);
+        sum += num;
+    }
+
+    printf("The sum of 10 numbers is: %d\n", sum);
+    getch();
+}
+</pre>
+<strong>Swap numbers using Call by address ?</strong>
+<pre></pre>
+            </li>
+        </ol>
+    </div>
+
+    <!-- ===================== Loops ===================== -->
+    <div id="loops" class="topic" style="display:none;">
+        <h2>Loops</h2>
+        <ol>
+            <li>
+                <strong>Print binary of a number</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, bin[32], i=0;
+    clrscr();
+    printf("Enter number: ");
+    scanf("%d",&n);
+    int num=n;
+    while(num&gt;0) {
+        bin[i++] = num%2;
+        num/=2;
+    }
+    printf("Binary: ");
+    for(i=i-1;i&gt;=0;i--)
+        printf("%d",bin[i]);
+    getch();
+}
+</pre>
+           
+
+                <strong> Write a program to print your name 1 lakh times ?</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int i;
+    clrscr();
+    
+    for(i = 1; i = 100000; i++) {
+        printf("Your Name\n");   
+    }
+
+    getch();
+}
+
+</pre>
+
+        <strong>  Enter a number from the user and check that the number is divisible by any prime number or not ?</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+int isPrime(int num) {
+    int i;
+    if(num &lt;= 1)
+       
+    for(i = 2; i * i &lt;= num; i++) {
+        if(num % i == 0)
+            
+    }
+    
+}
+
+void main() {
+    int n, i;
+    int divisible = 0;
+    clrscr();
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for(i = 2; i &lt;= n; i++) {
+        if(isPrime(i)) {              
+            if(n % i == 0) {         
+                divisible = 1;
+                printf("%d is divisible by prime number %d\n", n, i);
+            }
+        }
+    }
+
+    if(!divisible) {
+        printf("%d is not divisible by any prime number.\n", n);
+    }
+
+    getch();
+}
+</pre>
+
+   <strong> Enter a number from the user and check it is a prime number or not ?</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, i, flag = 0;
+    clrscr();
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if(n &lt;= 1) {
+        flag = 1;
+    } else {
+        for(i = 2; i &lt;= n/2; i++) {
+            if(n % i == 0) {
+                flag = 1;
+                break;
+            }
+        }
+    }
+
+    if(flag == 0)
+        printf("%d is a prime number.\n", n);
+    else
+        printf("%d is not a prime number.\n", n);
+
+    getch();
+}
+
+</pre>
+
+  <strong>Enter a number from the user and print all digit of the number in separate line ?</strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, temp, digit;
+    clrscr();
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if(n &lt; 0) {
+        n = -n; // handle negative numbers
+    }
+
+    temp = n;
+    int rev = 0;
+
+    // Reverse the number to print digits in correct order
+    while(temp > 0) {
+        rev = rev * 10 + temp % 10;
+        temp = temp / 10;
+    }
+
+    while(rev > 0) {
+        digit = rev % 10;
+        printf("%d\n", digit);
+        rev = rev / 10;
+    }
+
+    getch();
+}
+
+
+</pre>
+
+<strong>Enter a number from the user and print the series from 1 to that number ?</strong>
+<pre>
+ 
+ #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, i;
+    clrscr();
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for(i = 1; i &lt;= n; i++) {
+        printf("%d\n", i);
+    }
+
+    getch();
+}
+
+
+</pre>
+
+<strong>Enter a number from the user and print that number 100 time ?</strong>
+<pre>
+ 
+ #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, i;
+    clrscr();
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for(i = 1; i &lt;= 100; i++) {
+        printf("%d\n", n);
+    }
+
+    getch();
+}
+</pre>
+
+<strong>Write a program print all the odd number between 1 to 100 ?</strong>
+<pre>
+ 
+ #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int i;
+    clrscr();
+
+    for(i = 1; i &lt;= 100; i++) {
+        if(i % 2 != 0) {
+            printf("%d\n", i);
+        }
+    }
+
+    getch();
+}
+
+<pre>
+    <strong>Write a program print the table of 4 in the format given as below (till 20)? 4*1=4 and so on</strong>
+<pre>
+ 
+ #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int i;
+    clrscr();
+
+    for(i = 1; i &lt;= 20; i++) {
+        printf("4 * %d = %d\n", i, 4 * i);
+    }
+
+    getch();
+}
+
+
+<pre>
+      <strong>Enter a number from the user if the user enter 1 then you will perform addition operation by entering 2 number from user add it and display answer. if user enter 2 then subtract or if user enter 3 then multiply or if user enter 4 then divide or if user enter 5 then modulo or if any other number then print invalid .if user want to quit the program then user will enter Q. ?</strong>
+<pre>
+ 
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char choice;
+    int option;
+    int a, b;
+    clrscr();
+
+    do {
+        printf("Enter option (1-Addition, 2-Subtraction, 3-Multiplication, 4-Division, 5-Modulo, Q-Quit): ");
+        scanf(" %c", &choice);
+
+        if(choice == 'Q' || choice == 'q') {
+            printf("Program terminated.\n");
+            break;
+        }
+
+        option = choice - '0';  // Convert char to integer
+
+        if(option >= 1 && option &lt;= 5) {
+            printf("Enter two numbers: ");
+            scanf("%d %d", &a, &b);
+
+            switch(option) {
+                case 1:
+                    printf("Addition: %d\n", a + b);
+                    break;
+                case 2:
+                    printf("Subtraction: %d\n", a - b);
+                    break;
+                case 3:
+                    printf("Multiplication: %d\n", a * b);
+                    break;
+                case 4:
+                    if(b != 0)
+                        printf("Division: %d\n", a / b);
+                    else
+                        printf("Cannot divide by zero.\n");
+                    break;
+                case 5:
+                    if(b != 0)
+                        printf("Modulo: %d\n", a % b);
+                    else
+                        printf("Cannot modulo by zero.\n");
+                    break;
+            }
+        } else {
+            printf("Invalid option.\n");
+        }
+
+    } while(1);
+
+    getch();
+}
+
+
+<pre>
+      <strong>Enter the number from user and check its palindrome or not?</strong>
+<pre>
+ 
+ #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, temp, rev = 0, digit;
+    clrscr();
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    temp = n;
+
+    while(temp > 0) {
+        digit = temp % 10;
+        rev = rev * 10 + digit;
+        temp = temp / 10;
+    }
+
+    if(n == rev)
+        printf("%d is a palindrome number.\n", n);
+    else
+        printf("%d is not a palindrome number.\n", n);
+
+    getch();
+}
+
+
+<pre>
+       <strong> Enter two numbers from users, one is base and second is power. Write the result ?</strong>
+<pre>
+ 
+ #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int base, power, i;
+    long result = 1;
+    clrscr();
+
+    printf("Enter base: ");
+    scanf("%d", &base);
+    printf("Enter power: ");
+    scanf("%d", &power);
+
+    for(i = 1; i &lt;= power; i++) {
+        result = result * base;
+    }
+
+    printf("%d^%d = %ld\n", base, power, result);
+
+    getch();
+}
+<pre>
+      
+            </li>
+        </ol>
+    </div>
+
+      <!-- ===================== nested loops ===================== -->
+    <div id="nestedLoops" class="topic" style="display:none;">
+        <h2>Loops</h2>
+        <ol>
+            <li>
+                <strong>1. Write a program print the pattern on the screen i.e. ? 11111 11111 11111 </strong>
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int i, j;
+    clrscr();
+
+    for(i = 1; i &lt;= 3; i++) {         
+        for(j = 1; j &lt;= 5; j++) {    
+            printf("1");
+        }
+        printf("\n");
+    }
+
+    getch();
+}
+
+</pre>
+            </li>
+        </ol>
+    </div>
+
+    <!-- ===================== operators ===================== -->
+    <div id="operators" class="topic" style="display:none;">
+        <h2>Loops</h2>
+        <ol>
+            <li>
+                  <strong>Write a program to show that example of pre-increment ?</strong>
+                  <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int a = 5, b;
+    clrscr();
+
+    b = ++a;  
+
+    printf("After pre-increment, a = %d, b = %d\n", a, b);
+
+    getch();
+}
+
+</pre>
+
+ <strong>Write a program to show that example of post-increment ?</strong>
+                  <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int a = 5, b;
+    clrscr();
+
+    b = a++;  
+
+    printf("After post-increment, a = %d, b = %d\n", a, b);
+
+    getch();
+}
+</pre>
+<strong>Write a program to show that example of pre-decrement ?</strong>
+                  <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int a = 5, b;
+    clrscr();
+
+    b = --a;  
+
+    printf("After pre-decrement, a = %d, b = %d\n", a, b);
+
+    getch();
+}
+</pre>
+<strong>Write a program to enter 2 numbers from user add the number and show the answer , again take 2 number from user subtract the number display the answer ,again take 2 number from user multiply the number display the answer and ,again take 2 number from the user divide the number display the answer ,again take 2 number find the remainder and display the answer ?</strong>
+                  <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int a, b;
+    clrscr();
+
+     
+    printf("Enter two numbers for addition: ");
+    scanf("%d %d", &a, &b);
+    printf("Addition: %d\n", a + b);
+
+     
+    printf("Enter two numbers for subtraction: ");
+    scanf("%d %d", &a, &b);
+    printf("Subtraction: %d\n", a - b);
+
+     
+    printf("Enter two numbers for multiplication: ");
+    scanf("%d %d", &a, &b);
+    printf("Multiplication: %d\n", a * b);
+
+     
+    printf("Enter two numbers for division: ");
+    scanf("%d %d", &a, &b);
+    if(b != 0)
+        printf("Division: %d\n", a / b);
+    else
+        printf("Cannot divide by zero.\n");
+
+     
+    printf("Enter two numbers for remainder: ");
+    scanf("%d %d", &a, &b);
+    if(b != 0)
+        printf("Remainder: %d\n", a % b);
+    else
+        printf("Cannot find remainder with divisor zero.\n");
+
+    getch();
+}
+
+</pre>
+<strong> Write a program to enter a number from the user ,the length of the number is depend on the user ,programmer should print the last digit of number ?</strong>
+                  <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, lastDigit;
+    clrscr();
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if(n &lt; 0) {
+        n = -n; 
+    }
+
+    lastDigit = n % 10; 
+
+    printf("The last digit of the number is: %d\n", lastDigit);
+
+    getch();
+}
+
+</pre>
+<strong>Enter a decimal number from the user (float) and print the right hand side of the decimal point ?</strong>
+ <pre>
+    #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    float num;
+    int rhs;
+    clrscr();
+
+    printf("Enter a decimal number: ");
+    scanf("%f", &num);
+
+    rhs = (int)((num - (int)num) * 1000000);  
+    if(rhs &lt; 0) rhs = -rhs;  
+
+    printf("Right-hand side of the decimal point: %d\n", rhs);
+
+    getch();
+}
+</pre>       
+<strong>Enter a number from user and find out cube of numbers ?</strong>   
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, cube;
+    clrscr();
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    cube = n * n * n;
+
+    printf("Cube of %d is %d\n", n, cube);
+
+    getch();
+}
+</pre>
+<strong> Enter marks of students and calculate average of student’s marks ?</strong>
+<pre>
+    #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int n, i, sum = 0, mark;
+    float average;
+    clrscr();
+
+    printf("Enter the number of students: ");
+    scanf("%d", &n);
+
+    for(i = 1; i &lt;= n; i++) {
+        printf("Enter marks of student %d: ", i);
+        scanf("%d", &mark);
+        sum += mark;
+    }
+
+    average = (float)sum / n;
+
+    printf("Average marks of students: %.2f\n", average);
+
+    getch();
+}
+</pre>
+<strong>Calculate simple interest = (P x R x T)/ 100</strong>
+<pre>
+    #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    float P, R, T, SI;
+    clrscr();
+
+    printf("Enter Principal amount: ");
+    scanf("%f", &P);
+
+    printf("Enter Rate of interest: ");
+    scanf("%f", &R);
+
+    printf("Enter Time (in years): ");
+    scanf("%f", &T);
+
+    SI = (P * R * T) / 100;
+
+    printf("Simple Interest = %.2f\n", SI);
+
+    getch();
+}
+
+</pre>
+</li>
+        </ol>
+    </div>
+<!-- ===================== single  dimensional array ===================== -->
+    <div id="singleArray" class="topic" style="display:none;">
+        <h2>array</h2>
+        <ol>
+            <li>
+                <strong>Enter an array from user and display all the value ?</strong>
+                <pre>
+
+                #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[100], n, i;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Array elements are:\n");
+    for(i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    getch();
+}
+ </pre>
+ <strong>Enter an array from user and print the array in reverse order ?</strong>
+ <pre>#include &lt;tdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[100], n, i;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Array in reverse order:\n");
+    for(i = n-1; i >= 0; i--) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    getch();
+}
+</pre>
+<strong>Enter an array from user and copy the array into second array ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr1[100], arr2[100], n, i;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements for the first array:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr1[i]);
+    }
+
+    
+    for(i = 0; i &lt; n; i++) {
+        arr2[i] = arr1[i];
+    }
+
+    printf("Elements of the second array:\n");
+    for(i = 0; i &lt; n; i++) {
+        printf("%d ", arr2[i]);
+    }
+    printf("\n");
+
+    getch();
+}
+</pre>
+<strong> Enter an array from user and copy it into another array in reverse order ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr1[100], arr2[100], n, i;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements for the first array:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr1[i]);
+    }
+
+    // Copy into second array in reverse order
+    for(i = 0; i &lt; n; i++) {
+        arr2[i] = arr1[n - 1 - i];
+    }
+
+    printf("Second array in reverse order:\n");
+    for(i = 0; i &lt; n; i++) {
+        printf("%d ", arr2[i]);
+    }
+    printf("\n");
+
+    getch();
+}
+</pre>
+<strong>Enter an array from user and print the number which is even ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[100], n, i;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Even numbers in the array:\n");
+    for(i = 0; i &lt; n; i++) {
+        if(arr[i] % 2 == 0) {
+            printf("%d ", arr[i]);
+        }
+    }
+    printf("\n");
+
+    getch();
+}
+</pre>
+<strong>Enter an array from user and print the number which is positive ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[100], n, i;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Positive numbers in the array:\n");
+    for(i = 0; i &lt; n; i++) {
+        if(arr[i] > 0) {
+            printf("%d ", arr[i]);
+        }
+    }
+    printf("\n");
+
+    getch();
+}
+</pre>
+<strong>Enter an array from user and square all the values of array ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[100], n, i;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+     
+    for(i = 0; i &lt; n; i++) {
+        arr[i] = arr[i] * arr[i];
+    }
+
+    printf("Array elements after squaring:\n");
+    for(i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    getch();
+}
+</pre>
+<strong>Enter 5 values of array from user and print odd number of array ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[5], i;
+    clrscr();
+
+    printf("Enter 5 elements of the array:\n");
+    for(i = 0; i &lt; 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Odd numbers in the array:\n");
+    for(i = 0; i &lt; 5; i++) {
+        if(arr[i] % 2 != 0) {
+            printf("%d ", arr[i]);
+        }
+    }
+    printf("\n");
+
+    getch();
+}
+</pre>
+<strong>Enter 5 values of array from user, enter a value from user and search this value in array, if value is found then print “found” or not then print “not found”?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[5], i, value, found = 0;
+    clrscr();
+
+    printf("Enter 5 elements of the array:\n");
+    for(i = 0; i &lt; 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter a value to search: ");
+    scanf("%d", &value);
+
+    for(i = 0; i &lt; 5; i++) {
+        if(arr[i] == value) {
+            found = 1;
+            break;
+        }
+    }
+
+    if(found) {
+        printf("Found\n");
+    } else {
+        printf("Not Found\n");
+    }
+
+    getch();
+}
+</pre>
+<strong> Enter five values of array and sort in ascending order ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[5], i, j, temp;
+    clrscr();
+
+    printf("Enter 5 elements of the array:\n");
+    for(i = 0; i &lt; 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+     
+    for(i = 0; i &lt; 4; i++) {
+        for(j = 0; j &lt; 4-i; j++) {
+            if(arr[j] > arr[j+1]) {
+                temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+
+    printf("Array in ascending order:\n");
+    for(i = 0; i &lt; 5; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    getch();
+}
+</pre>
+<strong>Find maximum values of array ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[100], n, i, max;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements of the array:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    max = arr[0]; 
+    for(i = 1; i &lt; n; i++) {
+        if(arr[i] > max) {
+            max = arr[i];
+        }
+    }
+
+    printf("Maximum value in the array is: %d\n", max);
+
+    getch();
+}
+</pre>
+<strong>Find minimum values of array ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int arr[100], n, i, min;
+    clrscr();
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements of the array:\n", n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    min = arr[0];  
+    for(i = 1; i &lt; n; i++) {
+        if(arr[i] &lt; min) {
+            min = arr[i];
+        }
+    }
+
+    printf("Minimum value in the array is: %d\n", min);
+
+    getch();
+}
+</pre>
+</li>
+        </ol>
+    </div>
+<!-- ===================== strings ===================== -->
+    <div id="strings" class="topic" style="display:none;">
+        <h2>Strings</h2>
+        <ol>
+            <li>
+                <strong>Enter a string from user and convert in uppercase ?</strong>
+                <pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[100];
+    int i;
+    clrscr();
+
+    printf("Enter a string: ");
+    gets(str);
+
+    for(i = 0; str[i] != '\0'; i++) {
+         
+        if(str[i] >= 'a' && str[i] &lt;= 'z') {
+            str[i] = str[i] - 32;
+        }
+    }
+
+    printf("Uppercase string: %s\n", str);
+
+    getch();
+}
+</pre>
+<strong>Enter a string from user and convert into lowercase ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[100];
+    int i;
+    clrscr();
+
+    printf("Enter a string: ");
+    gets(str);
+
+    for(i = 0; str[i] != '\0'; i++) {
+        
+        if(str[i] >= 'A' && str[i] &lt;= 'Z') {
+            str[i] = str[i] + 32;
+        }
+    }
+
+    printf("Lowercase string: %s\n", str);
+
+    getch();
+}
+</pre>
+<strong>Enter a string from user and convert into sentence case ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200];
+    int i;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str);   
+
+     
+    for(i = 0; str[i] != '\0'; i++) {
+        if(str[i] >= 'A' && str[i] &lt;= 'Z') {
+            str[i] = str[i] + 32;  
+        }
+    }
+
+     
+    for(i = 0; str[i] != '\0'; i++) {
+        
+        if(i == 0 && str[i] >= 'a' && str[i] &lt;= 'z') {
+            str[i] = str[i] - 32;
+        }
+
+         
+        if(str[i] == '.' && str[i+1] == ' ') {
+            if(str[i+2] >= 'a' && str[i+2] &lt;= 'z') {
+                str[i+2] = str[i+2] - 32;
+            }
+        }
+    }
+
+    printf("\nSentence Case: %s", str);
+
+    getch();  
+}
+</pre>
+<strong>Enter a string from user and convert into title case ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200];
+    int i;
+
+    clrscr();  
+    printf("Enter a string: ");
+    gets(str);  
+     
+    for(i = 0; str[i] != '\0'; i++) {
+        if(str[i] >= 'A' && str[i] &lt;= 'Z') {
+            str[i] = str[i] + 32;  
+        }
+    }
+
+     
+    for(i = 0; str[i] != '\0'; i++) {
+        
+        if(i == 0 && (str[i] >= 'a' && str[i] &lt;= 'z')) {
+            str[i] = str[i] - 32;
+        }
+       
+        else if(str[i-1] == ' ' && (str[i] >= 'a' && str[i] &lt;= 'z')) {
+            str[i] = str[i] - 32;
+        }
+    }
+
+    printf("\nString in Title Case: %s", str);
+
+    getch();   
+}
+</pre>
+<strong>Enter a string from user and convert into toggle case ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200];
+    int i;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str);   
+
+    for(i = 0; str[i] != '\0'; i++) {
+         
+        if(str[i] >= 'a' && str[i] &lt;= 'z') {
+            str[i] = str[i] - 32;   
+        }
+         
+        else if(str[i] >= 'A' && str[i] &lt;= 'Z') {
+            str[i] = str[i] + 32;   
+        }
+    }
+
+    printf("\nString in Toggle Case: %s", str);
+
+    getch();   
+}
+</pre>
+<strong> Enter a string from user and final length of the string ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200];
+    int i, length = 0;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str);   
+    for(i = 0; str[i] != '\0'; i++) {
+        length++;  
+    }
+
+    printf("\nLength of the string: %d", length);
+
+    getch();  
+}
+</pre>
+<strong>Enter a string from user and compare those string ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str1[100], str2[100];
+    int i, flag = 0;
+
+    clrscr();  
+
+    printf("Enter first string: ");
+    gets(str1);
+
+    printf("Enter second string: ");
+    gets(str2);
+
+     
+    for(i = 0; str1[i] != '\0' || str2[i] != '\0'; i++) {
+        if(str1[i] != str2[i]) {
+            flag = 1;   
+            break;      
+        }
+    }
+
+    if(flag == 0) {
+        printf("\nStrings are equal.");
+    } else {
+        printf("\nStrings are not equal.");
+    }
+
+    getch();  
+}
+</pre>
+<strong>Enter a string from user and concatenate the string ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str1[200], str2[100];
+    int i, j;
+
+    clrscr(); 
+
+    printf("Enter first string: ");
+    gets(str1);
+
+    printf("Enter second string: ");
+    gets(str2);
+
+     
+    for(i = 0; str1[i] != '\0'; i++);
+
+     
+    for(j = 0; str2[j] != '\0'; j++, i++) {
+        str1[i] = str2[j];
+    }
+
+    str1[i] = '\0';   
+
+    printf("\nConcatenated String: %s", str1);
+
+    getch();   
+}
+</pre>
+<strong> Enter a string from user and copy that string into another string ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str1[200], str2[200];
+    int i;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str1);   
+     
+    for(i = 0; str1[i] != '\0'; i++) {
+        str2[i] = str1[i];
+    }
+    str2[i] = '\0';  
+    printf("\nCopied string: %s", str2);
+
+    getch();  
+}
+</pre>
+<strong> Enter the string from user ,enter a number from user ,if the user enter 0 then you will print first character of string ,if the user enter 1 then you will print second character of string ,if user enter 2 then you will print third character of string ,if user enter 3 then you point fourth character of string and if out of string then you will print out of bound ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[100];
+    int index, length = 0;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str);
+
+   
+    for(length = 0; str[length] != '\0'; length++);
+
+    printf("Enter an index number: ");
+    scanf("%d", &index);
+
+     
+    if(index >= 0 && index &lt; length) {
+        printf("Character at index %d is: %c", index, str[index]);
+    } else {
+        printf("Out of bound");
+    }
+}
+    getch();   
+</pre>
+<strong>Enter the string from user and print each character in new line ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200];
+    int i;
+
+    clrscr();  
+
+    printf("Enter a string: ");
+    gets(str);  
+
+    printf("\nCharacters in the string:\n");
+
+    
+    for(i = 0; str[i] != '\0'; i++) {
+        printf("%c\n", str[i]);
+    }
+
+    getch();   
+}
+</pre>
+<strong>Enter the string from user and copy reverse order into another string ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str1[200], str2[200];
+    int i, j, length = 0;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str1);   
+
+  
+    for(length = 0; str1[length] != '\0'; length++);
+
+    
+    for(i = length - 1, j = 0; i >= 0; i--, j++) {
+        str2[j] = str1[i];
+    }
+    str2[j] = '\0';  
+
+    printf("\nReversed string: %s", str2);
+
+    getch();  
+}
+</pre>
+<strong>Enter two string from user and print difference each character ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str1[100], str2[100];
+    int i, length1 = 0, length2 = 0;
+
+    clrscr();   
+
+    printf("Enter first string: ");
+    gets(str1);
+
+    printf("Enter second string: ");
+    gets(str2);
+ 
+    for(length1 = 0; str1[length1] != '\0'; length1++);
+     
+    for(length2 = 0; str2[length2] != '\0'; length2++);
+
+    printf("\nDifference of each character:\n");
+
+  
+    for(i = 0; i &lt; length1 && i &lt; length2; i++) {
+        printf("str1[%d] - str2[%d] = %d\n", i, i, str1[i] - str2[i]);
+    }
+
+     
+    if(length1 != length2) {
+        printf("\nWarning: Strings are of different lengths. Only first %d characters compared.\n", (length1 < length2) ? length1 : length2);
+    }
+
+    getch();  
+}
+</pre>
+<strong> Enter the string from user and enter a character , it is exist or not ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200], ch;
+    int i, flag = 0;
+
+    clrscr();  
+    printf("Enter a string: ");
+    gets(str);  
+
+    printf("Enter a character to search: ");
+    scanf("%c", &ch);   
+
+    
+    for(i = 0; str[i] != '\0'; i++) {
+        if(str[i] == ch) {
+            flag = 1; 
+            break;      
+        }
+    }
+
+    if(flag == 1) {
+        printf("\nCharacter '%c' exists in the string.", ch);
+    } else {
+        printf("\nCharacter '%c' does not exist in the string.", ch);
+    }
+
+    getch();   
+}
+</pre>
+<strong> Enter the string from user and enter a character if it is exist then print the bound number ?</strong>
+<pre> #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200], ch;
+    int i, flag = 0;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str);   
+
+    printf("Enter a character to search: ");
+    scanf("%c", &ch);  
+
+    
+    for(i = 0; str[i] != '\0'; i++) {
+        if(str[i] == ch) {
+            flag = 1;
+            printf("\nCharacter '%c' found at index %d.", ch, i);
+            break;   
+        }
+    }
+
+    if(flag == 0) {
+        printf("\nCharacter '%c' does not exist in the string.", ch);
+    }
+
+    getch();   
+}
+</pre>
+<strong>Enter the string from user and count all vowels ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200];
+    int i, count = 0;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str);   
+
+    
+    for(i = 0; str[i] != '\0'; i++) {
+        if(str[i] == 'A' || str[i] == 'E' || str[i] == 'I' || str[i] == 'O' || str[i] == 'U' ||
+           str[i] == 'a' || str[i] == 'e' || str[i] == 'i' || str[i] == 'o' || str[i] == 'u') {
+            count++;
+        }
+    }
+
+    printf("\nTotal number of vowels in the string: %d", count);
+
+    getch();   
+}
+</pre>
+<strong>Enter the string from user and enter bound number and print character on that bound ?</strong>
+<pre> #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200];
+    int index, length = 0;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str);   
+
+    
+    for(length = 0; str[length] != '\0'; length++);
+
+    printf("Enter the bound number (index): ");
+    scanf("%d", &index);
+
+    
+    if(index >= 0 && index &lt; length) {
+        printf("Character at index %d is: %c", index, str[index]);
+    } else {
+        printf("Out of bound");
+    }
+
+    getch();  
+}
+</pre>
+<strong>String palindrome example (using reverse) ?</strong>
+<pre>
+    #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    char str[200], rev[200];
+    int i, j, length = 0, flag = 0;
+
+    clrscr();   
+
+    printf("Enter a string: ");
+    gets(str);  
+
+     
+    for(length = 0; str[length] != '\0'; length++);
+  
+    
+    for(i = length - 1, j = 0; i >= 0; i--, j++) {
+        rev[j] = str[i];
+    }
+    rev[j] = '\0';   
+
+     
+    for(i = 0; i &lt; length; i++) {
+        if(str[i] != rev[i]) {
+            flag = 1;   
+            break;
+        }
+    }
+
+    if(flag == 0) {
+        printf("\nThe string is a palindrome.");
+    } else {
+        printf("\nThe string is not a palindrome.");
+    }
+
+    getch();  
+}
+</pre>
+<strong>Enter the data from user the data consist of roll no. ,name ,class , marks of 5 subjects ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main() {
+    int rollno, i;
+    char name[50], className[20];
+    int marks[5];
+
+    clrscr();    
+
+  
+    printf("Enter Roll Number: ");
+    scanf("%d", &rollno);
+    fflush(stdin);   
+
+    printf("Enter Name: ");
+    gets(name);   
+
+    printf("Enter Class: ");
+    gets(className);  
+
+     
+    printf("Enter marks of 5 subjects:\n");
+    for(i = 0; i &lt; 5; i++) {
+        printf("Subject %d: ", i + 1);
+        scanf("%d", &marks[i]);
+    }
+
+    
+    printf("\n--- Student Details ---\n");
+    printf("Roll Number: %d\n", rollno);
+    printf("Name: %s\n", name);
+    printf("Class: %s\n", className);
+    printf("Marks of 5 subjects: ");
+    for(i = 0; i &lt; 5; i++) {
+        printf("%d ", marks[i]);
+    }
+
+    getch();  
+}
+</pre>
+ 
+
+</li>
+        </ol>
+    </div>
+    <!-- =====================structure ===================== -->
+    <div id="structure" class="topic" style="display:none;">
+        <h2>structure</h2>
+        <ol>
+            <li>
+                <strong> Create structure of employee which there is emp.ID, name, designation of 50 employees from user, print details in tabular form ?</strong>
+                <pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+#define MAX_EMP 50   
+
+ 
+struct Employee {
+    int empID;
+    char name[50];
+    char designation[50];
+};
+
+void main() {
+    struct Employee emp[MAX_EMP];
+    int i, n;
+
+    clrscr();  
+
+   
+    printf("Enter number of employees (max 50): ");
+    scanf("%d", &n);
+    if(n > MAX_EMP) n = MAX_EMP;
+
+    fflush(stdin);  
+
+  
+    for(i = 0; i &lt; n; i++) {
+        printf("\nEnter details for Employee %d:\n", i + 1);
+
+        printf("Employee ID: ");
+        scanf("%d", &emp[i].empID);
+        fflush(stdin);
+
+        printf("Name: ");
+        gets(emp[i].name);
+
+        printf("Designation: ");
+        gets(emp[i].designation);
+    }
+
+   
+    printf("\n--- Employee Details ---\n");
+    printf("%-10s %-20s %-20s\n", "Emp.ID", "Name", "Designation");
+    printf("----------------------------------------------------\n");
+    for(i = 0; i &lt; n; i++) {
+        printf("%-10d %-20s %-20s\n", emp[i].empID, emp[i].name, emp[i].designation);
+    }
+
+    getch();  
+}
+</pre>
+<strong>Create structure of employee which there is emp.ID, name, designation of 50 employees from user and print only name of the employee ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+#define MAX_EMP 50  
+
+ 
+struct Employee {
+    int empID;
+    char name[50];
+    char designation[50];
+};
+
+void main() {
+    struct Employee emp[MAX_EMP];
+    int i, n;
+
+    clrscr();  
+
+    
+    printf("Enter number of employees (max 50): ");
+    scanf("%d", &n);
+    if(n > MAX_EMP) n = MAX_EMP;
+
+    fflush(stdin);  
+
+     
+    for(i = 0; i &lt; n; i++) {
+        printf("\nEnter details for Employee %d:\n", i + 1);
+
+        printf("Employee ID: ");
+        scanf("%d", &emp[i].empID);
+        fflush(stdin);
+
+        printf("Name: ");
+        gets(emp[i].name);
+
+        printf("Designation: ");
+        gets(emp[i].designation);
+    }
+
+    
+    printf("\n--- Names of Employees ---\n");
+    for(i = 0; i &lt; n; i++) {
+        printf("%s\n", emp[i].name);
+    }
+
+    getch();  
+}
+</pre>
+<strong>Create structure of employee which there is emp.ID, name, designation of 50 employees from user and print name character with emp.ID in tabular form ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+#define MAX_EMP 50  
+struct Employee {
+    int empID;
+    char name[50];
+    char designation[50];
+};
+
+void main() {
+    struct Employee emp[MAX_EMP];
+    int i, j, n;
+
+    clrscr();   
+ 
+    printf("Enter number of employees (max 50): ");
+    scanf("%d", &n);
+    if(n > MAX_EMP) n = MAX_EMP;
+
+    fflush(stdin);  
+
+     
+    for(i = 0; i &lt; n; i++) {
+        printf("\nEnter details for Employee %d:\n", i + 1);
+
+        printf("Employee ID: ");
+        scanf("%d", &emp[i].empID);
+        fflush(stdin);
+
+        printf("Name: ");
+        gets(emp[i].name);
+
+        printf("Designation: ");
+        gets(emp[i].designation);
+    }
+
+     
+    printf("\n--- Employee Name Characters with Emp.ID ---\n");
+    printf("%-10s %-10s\n", "Emp.ID", "Name Char");
+    printf("----------------------\n");
+
+    
+    for(i = 0; i &lt; n; i++) {
+        for(j = 0; emp[i].name[j] != '\0'; j++) {
+            printf("%-10d %-10c\n", emp[i].empID, emp[i].name[j]);
+        }
+    }
+
+    getch();  
+}
+</pre>
+<strong> Enter student details like roll name, fee, DOB and print all the detail by ascending order of roll number ?</strong>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+#define MAX_STUDENTS 50   
+
+ 
+struct Student {
+    int roll;
+    char name[50];
+    float fee;
+    char dob[15];  
+};
+
+void main() {
+    struct Student s[MAX_STUDENTS], temp;
+    int i, j, n;
+
+    clrscr();   
+
+     
+    printf("Enter number of students (max 50): ");
+    scanf("%d", &n);
+    if(n > MAX_STUDENTS) n = MAX_STUDENTS;
+
+    fflush(stdin);  
+
+     
+    for(i = 0; i &lt; n; i++) {
+        printf("\nEnter details for Student %d:\n", i + 1);
+
+        printf("Roll Number: ");
+        scanf("%d", &s[i].roll);
+        fflush(stdin);
+
+        printf("Name: ");
+        gets(s[i].name);
+
+        printf("Fee: ");
+        scanf("%f", &s[i].fee);
+        fflush(stdin);
+
+        printf("Date of Birth (DD/MM/YYYY): ");
+        gets(s[i].dob);
+    }
+
+     
+    for(i = 0; i &lt; n - 1; i++) {
+        for(j = 0; j &lt; n - i - 1; j++) {
+            if(s[j].roll > s[j + 1].roll) {
+                temp = s[j];
+                s[j] = s[j + 1];
+                s[j + 1] = temp;
+            }
+        }
+    }
+
+  
+    printf("\n--- Student Details (Sorted by Roll Number) ---\n");
+    printf("%-10s %-20s %-10s %-15s\n", "Roll", "Name", "Fee", "DOB");
+    printf("----------------------------------------------------------\n");
+
+     
+    for(i = 0; i &lt; n; i++) {
+        printf("%-10d %-20s %-10.2f %-15s\n", s[i].roll, s[i].name, s[i].fee, s[i].dob);
+    }
+
+    getch();   
+}
+</pre>
+
+
+
+</li>
+        </ol>
+    </div>
+
+
+</pre>
+</body>
+</html>
